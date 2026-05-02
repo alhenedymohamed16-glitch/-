@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>For Amal ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Tahoma;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(circle at top, #2a001a, #000);
+}
+
+/* زر */
+button {
+    padding: 18px 45px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(45deg, #ff004c, #ff6b8a);
+    box-shadow: 0 0 25px #ff004c;
+}
+
+/* الاسم */
+.name {
+    font-size: 80px;
+    opacity: 0;
+    transform: scale(0.6);
+    background: linear-gradient(90deg, #ff004c, #ff6b8a, #fff, #ff004c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px #ff004c;
+    transition: 1s;
+}
+
+.name.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ✍️ النصوص */
+.text {
+    font-size: 26px;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1.5s;
+    text-align: center;
+    color: #ffd1dc;
+}
+
+.text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* قلوب */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: floatUp 6s linear forwards;
+}
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:0;}
+    20% {opacity:1;}
+    100% {transform: translateY(-120vh); opacity:0;}
+}
+
+/* فراشات */
+.butterfly {
+    position: absolute;
+    font-size: 20px;
+    animation: fly 10s linear infinite;
+}
+@keyframes fly {
+    0% {transform: translate(0,0);}
+    50% {transform: translate(120px,-120px);}
+    100% {transform: translate(-80px,-220px);}
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="start()">ضعِ أناملك هنا </button>
+
+<div id="name" class="name">أمي الغالية</div>
+
+<!-- ✍️ النص الأول (عدله أنت) -->
+<div id="text1" class="text">
+    من ابنك الكبير الذي يفخر بك❤️
+</div>
+
+<!-- ✍️ النص الثاني (عدله أنت) -->
+<div id="text2" class="text">
+    حفظك الله يا روحي يا غالية  💖
+</div>
+
+<audio id="music">
+<source src=23.mpeg>
+</audio>
+
+<script>
+function start() {
+
+    document.querySelector("button").style.display = "none";
+
+    document.getElementById("music").play().catch(()=>{});
+
+    // الاسم
+    document.getElementById("name").classList.add("show");
+
+    // النصوص تظهر تدريجي
+    setTimeout(() => {
+        document.getElementById("text1").classList.add("show");
+    }, 1200);
+
+    setTimeout(() => {
+        document.getElementById("text2").classList.add("show");
+    }, 2500);
+
+    // ❤️ قلوب
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (10 + Math.random()*20) + "px";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 250);
+
+    // 🦋 فراشات
+    setInterval(() => {
+        let b = document.createElement("div");
+        b.className = "butterfly";
+        b.innerHTML = "🦋";
+
+        b.style.left = Math.random() * window.innerWidth + "px";
+        b.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 10000);
+    }, 900);
+}
+</script>
+
+</body>
+</html>
